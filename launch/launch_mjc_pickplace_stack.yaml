@@ -1,0 +1,40 @@
+%YAML 1.2
+---
+launch:
+  - arg:
+      name: "ns"
+      default: "bdd"
+  - arg:
+      name: "gui"
+      default: "False"
+  - arg:
+      name: "use_sim_time"
+      default: "False"
+  - arg:
+      name: "config"
+      default: "$(find-pkg-share bdd_mjc_pickplace_py)/config/mjc_pickplace_stack_configs.yaml"
+  - arg:
+      name: "graph_models"
+      default: "$(find-pkg-share bdd_exec_ros2)/models/pickplace-models-variations.yaml"
+  - node:
+      pkg: "bdd_exec_ros2"
+      exec: "bdd_coordination_node"
+      namespace: "$(var ns)"
+      name: "test_coordinator"
+      param:
+        - from: "$(var config)"
+        - name: "graph_models"
+          value: "$(var graph_models)"
+        - name: "use_sim_time"
+          value: "$(var use_sim_time)"
+  - node:
+      pkg: "bdd_mjc_pickplace_py"
+      exec: "mjc_pickplace_node"
+      namespace: "$(var ns)"
+      name: "mjc_pickplace"
+      param:
+        - from: "$(var config)"
+        - name: "gui"
+          value: "$(var gui)"
+        - name: "use_sim_time"
+          value: "$(var use_sim_time)"

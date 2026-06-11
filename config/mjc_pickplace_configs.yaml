@@ -1,0 +1,8 @@
+/bdd/mjc_pickplace:
+  ros__parameters:
+    event_topic: "/bdd/events"
+    bhv_server_name: "/bdd/mjc_pickplace_server"
+    use_sim_time: False
+    gui: False
+    loop_duration: 0.01
+    heartbeat_duration: 0.35
