@@ -13,7 +13,6 @@ import mj_kdl_wrapper as mjk
 from mj_kdl_wrapper.menagerie import model_path
 
 
-WORKSPACE_ROOT = Path("/home/minh/ws/ros2/jazzy/bdd-test")
 GRIPPER = "assets/robotiq_2f85/2f85.xml"
 TABLE = "assets/table.xml"
 HOME = [0.0, 0.2618, 3.1416, -2.2689, 0.0, 0.9599, 1.5708]
@@ -51,7 +50,8 @@ class Segment:
 
 
 def _default_asset_path(relative_path: str) -> Path:
-    return WORKSPACE_ROOT / "thirdparty" / "mj_kdl_wrapper" / relative_path
+    wrapper_root = Path(mjk.__file__).resolve().parents[2]
+    return wrapper_root / relative_path
 
 
 def resolve_path(env_var_name: str, fallback: str, label: str) -> Path:

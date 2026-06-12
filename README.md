@@ -12,11 +12,10 @@ ROS 2 Python package for running a fixed MuJoCo pick-place behaviour and integra
 
 ## Prerequisites
 
-- Workspace root: `/home/minh/ws/ros2/jazzy/bdd-test`
 - Built workspace with this package and its dependencies available
 - MuJoCo assets available through:
   - `mj_kdl_wrapper.menagerie.model_path("kinova_gen3")`
-  - bundled table and gripper assets in `thirdparty/mj_kdl_wrapper`
+  - bundled table and gripper assets resolved from the installed `mj_kdl_wrapper` package
 
 If the Kinova model is not already available in the menagerie cache, fetch it first using the `mj_kdl_wrapper` tooling so it resolves under `~/.cache/mj_kdl_wrapper/menagerie`.
 
@@ -77,7 +76,7 @@ The current coordinator still waits for a `std_msgs/msg/Empty` trigger before it
 Trigger it from another terminal after launching the stack:
 
 ```bash
-source /home/minh/ws/ros2/jazzy/bdd-test/install/setup.zsh
+source install/setup.zsh
 ros2 topic pub --once /bdd/start std_msgs/msg/Empty '{}'
 ```
 
